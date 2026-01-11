@@ -1,0 +1,70 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #ffffff;
+    color: #333333;
+}
+
+.card {
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+a {
+    color: blue;
+}
+
+body.dark {
+    background-color: #222222;
+    color: #eeeeee;
+}
+
+body.dark .card {
+    background-color: #333333;
+    border-color: #444444;
+}
+
+body.dark a {
+    color: #88ccff;
+}
+
+button, .btn {
+    padding: 5px 10px;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid #999;
+    background-color: #e0e0e0;
+    color: black;
+    display: inline-block;
+}
+
+body.dark button, body.dark .btn {
+    background-color: #555;
+    color: white;
+    border-color: #777;
+}
+
+.btn-like {
+    background-color: #ccffcc;
+}
+
+.btn-unlike {
+    background-color: #ffcccc; 
+}
+
+body.dark .btn-like {
+    background-color: #006600; 
+}
+
+body.dark .btn-unlike {
+    background-color: #880000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

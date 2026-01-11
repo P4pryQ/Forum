@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Polubione</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="<%= theme %>">
+
+    <h1>Polubione posty</h1>
+    <a href="/">Powrót</a>
+    <hr>
+
+    <% if (posts.length === 0) { %>
+        <p>Nie masz polubionych postów.</p>
+    <% } else { %>
+        <% posts.forEach(post => { %>
+            <div class="card">
+                <strong><%= post.author %></strong>: <%= post.content %>
+                
+                <form action="/like" method="POST" style="margin-top: 10px;">
+                    <input type="hidden" name="postId" value="<%= post.id %>">
+                    <button type="submit">Cofnij polubienie</button>
+                </form>
+            </div>
+        <% }) %>
+    <% } %>
+
+</body>
+</html>

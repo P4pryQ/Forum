@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forum</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="<%= theme %>">
+
+    <nav>
+        <h1>Forum</h1>
+        <div>
+            <a href="/theme-toggle" class="btn">Zmień motyw</a>
+            
+            <a href="/likes" class="btn">Moje polubienia</a>
+            
+            <% if(user){ %>
+                <span>Użytkownik: <%= user %></span>
+                <a href="/logout" class="btn">Wyloguj</a>
+            <% } else { %>
+                <a href="/login" class="btn">Zaloguj</a>
+            <% } %>
+        </div>
+    </nav>
+    <hr>
+
+    <main>
+        <% posts.forEach(post => { 
+            const isLiked = likedPosts.includes(post.id);
+        %>
+            <div class="card">
+                <h3><%= post.author %>:</h3>
+                <p><%= post.content %></p>
+                
+                <form action="/like" method="POST">
+                    <input type="hidden" name="postId" value="<%= post.id %>">
+                    
+                    <% if(isLiked) { %>
+                        <button type="submit" class="btn-unlike">Cofnij polubienie</button>
+                    <% } else { %>
+                        <button type="submit" class="btn-like">Polub</button>
+                    <% } %>
+                </form>
+            </div>
+        <% }) %>
+    </main>
+
+</body>
+</html>
